@@ -2,6 +2,7 @@ import { useState, useRef, useEffect } from "react";
 import Form from "./components/Form";
 import FilterButton from "./components/FilterButton";
 import Todo from "./components/Todo";
+import ThemeToggle from "./components/ThemeToggle";
 import { nanoid } from "nanoid";
 
 function usePrevious(value) {
@@ -97,6 +98,9 @@ function App(props) {
 
   return (
     <div className="todoapp stack-large">
+      <div className="theme-bar">
+        <ThemeToggle />
+      </div>
       <h1>TodoMatic</h1>
       <Form addTask={addTask} />
       <div className="filters btn-group stack-exception">{filterList}</div>
