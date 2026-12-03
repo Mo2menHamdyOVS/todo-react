@@ -5,6 +5,16 @@
     <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>TodoMatic</title>
+    <script>
+      // Apply the saved theme before first paint so dark mode has no light flash.
+      try {
+        if (localStorage.getItem("theme") === "dark") {
+          document.documentElement.dataset.theme = "dark";
+        }
+      } catch {
+        // Storage unavailable; default light theme applies.
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>
