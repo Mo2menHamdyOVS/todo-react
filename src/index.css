@@ -310,9 +310,13 @@ body {
 [data-theme="dark"] {
   color-scheme: dark;
 }
+[data-theme="dark"],
 [data-theme="dark"] body {
   background-color: #121212;
   color: #e6e6e6;
+}
+[data-theme="dark"] body {
+  min-height: 100vh;
 }
 [data-theme="dark"] .todoapp {
   background: #1e1e1e;
