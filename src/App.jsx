@@ -2,7 +2,9 @@ import { useState, useRef, useEffect } from "react";
 import Form from "./components/Form";
 import FilterButton from "./components/FilterButton";
 import Todo from "./components/Todo";
+import Admin from "./components/Admin";
 import { nanoid } from "nanoid";
+import { ADMIN_PATH, navigate, useRoute } from "./route";
 
 function usePrevious(value) {
   const ref = useRef(null);
@@ -23,6 +25,7 @@ const FILTER_NAMES = Object.keys(FILTER_MAP);
 function App(props) {
   const [tasks, setTasks] = useState(props.tasks);
   const [filter, setFilter] = useState("All");
+  const route = useRoute();
 
   function toggleTaskCompleted(id) {
     const updatedTasks = tasks.map((task) => {
@@ -53,6 +56,22 @@ function App(props) {
       return task;
     });
     setTasks(editedTaskList);
+  }
+
+  function completeTasks(ids) {
+    setTasks(
+      tasks.map((task) =>
+        ids.includes(task.id) ? { ...task, completed: true } : task,
+      ),
+    );
+  }
+
+  function deleteTasks(ids) {
+    setTasks(tasks.filter((task) => !ids.includes(task.id)));
+  }
+
+  function clearTasks() {
+    setTasks([]);
   }
 
   const taskList = tasks
@@ -91,13 +110,29 @@ function App(props) {
 
   useEffect(() => {
     if (tasks.length < prevTaskLength) {
-      listHeadingRef.current.focus();
+      listHeadingRef.current?.focus();
     }
   }, [tasks.length, prevTaskLength]);
+
+  if (route === "admin") {
+    return (
+      <Admin
+        tasks={tasks}
+        completeTasks={completeTasks}
+        deleteTasks={deleteTasks}
+        clearTasks={clearTasks}
+      />
+    );
+  }
 
   return (
     <div className="todoapp stack-large">
       <h1>TodoMatic</h1>
+      <p>
+        <a href={ADMIN_PATH} onClick={(event) => navigate(event, ADMIN_PATH)}>
+          Admin overview
+        </a>
+      </p>
       <Form addTask={addTask} />
       <div className="filters btn-group stack-exception">{filterList}</div>
       <h2 id="list-heading" tabIndex="-1" ref={listHeadingRef}>
