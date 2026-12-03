@@ -294,3 +294,13 @@ body {
   opacity: 1;
 }
 /* End checkbox styles */
+.admin-counts {
+  display: flex;
+  gap: 2rem;
+  margin: 0;
+}
+.admin-counts dd {
+  margin: 0;
+  font-size: 2.4rem;
+  font-weight: bold;
+}
